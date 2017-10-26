@@ -7,12 +7,14 @@ JDK >= 8 (pas testé avec le JDK 9)
 <http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html>
 
 ## Créer un keystore pour le certificat du dépôt nexus forge-cogit
-Le dépôt nexus forge-cogit contient des dépendances de GeOxygene, mais il est auto-certifié. 
+Le système de build de GeOxygene est Maven, qui télécharge des dépendances sur des dépôts distants.
 
-On va créer un keystore et importer ce certificat en utilisant l'outil keytool livré avec le JDK. Sous Linux, il est normalement dans le PATH, mais sous Windows, s'il ne l'est pas on devra appeler la commande avec son chemin complet, par exemple : 
+Or certaines des dépendances de GeOxygene se trouvent sur une forge maven hébergée à l'IGN (<https://forge-cogit.ign.fr/nexus/#welcome>) qui est auto-certifiée. Pour contourner les restrictions de sécurité imposées par Maven sur les liens https, on va importer ce certificat dans un "keystore", qu'on utilisera ensuite dans Eclipse.
+
+On va créer ce keystore et  y importer le certificat en utilisant l'outil keytool livré avec le JDK. Sous Linux, il est normalement dans le PATH, mais sous Windows, s'il ne l'est pas on devra appeler la commande avec son chemin complet, par exemple : 
 > C:\Program Files\Java\jre8\bin\keytool
 
-Puis on modifiera les préférences d'Eclipse pour que le compilateur l'accepte.
+On modifiera les préférences d'Eclipse dans la partie suivante.
 
 
 Télécharger le certificat depuis votre navigateur comme ceci :
