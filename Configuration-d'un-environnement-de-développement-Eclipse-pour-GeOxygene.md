@@ -159,8 +159,13 @@ Voici un exemple de fichier settings.xml avec les paramètres pour le se serveur
 GeOxygene est organisé comme un projet Maven.
 Pour l'importer, on fera File > Import, puis :
 -   dans Maven sélectionnez "Check out Maven Projects From SCM", puis "Next"
+
+<img src="https://github.com/IGNF/geoxygene/blob/gh-pages/_images/Import_02.png" width=300 />
+
 -   dans "SCM URL", choisir git, puis mettre l'url de Geoxygene : <https://github.com/IGNF/geoxygene.git>
+<img src="https://github.com/IGNF/geoxygene/blob/gh-pages/_images/geoxygenegitEtape3.png" width=300 />
+
 -   cliquez sur "Finish"
 -   attendre :)
 
-Si au cours de l'installation, une fenêtre demande "Discover and map Eclipse plugins to Maven plugin goal executions", acceptez (faire "Finish"). Eclipse proposera alors d'installer un nouveau plugin, accetez et suivez la fin de la procédure comme précédemment (accepter les licences et avertissements de sécurité et redémarrer).
+Si au cours de l'installation, une fenêtre demande "Discover and map Eclipse plugins to Maven plugin goal executions", acceptez (faire "Finish"). Eclipse proposera alors d'installer un nouveau plugin, acceptez et suivez la fin de la procédure comme précédemment (accepter les licences et avertissements de sécurité et redémarrer).
