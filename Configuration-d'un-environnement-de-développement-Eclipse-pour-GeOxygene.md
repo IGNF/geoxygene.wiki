@@ -1,0 +1,166 @@
+## Prérequis
+
+Testé avec Eclipse Oxygene
+<https://www.eclipse.org/downloads/eclipse-packages/>
+
+JDK >= 8 (pas testé avec le JDK 9)
+<http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html>
+
+## Créer un keystore pour le certificat du dépôt nexus forge-cogit
+Le dépôt nexus forge-cogit contient des dépendances de GeOxygene, mais il est auto-certifié. 
+
+On va créer un keystore et importer ce certificat en utilisant l'outil keytool livré avec le JDK. Sous Linux, il est normalement dans le PATH, mais sous Windows, s'il ne l'est pas on devra appeler la commande avec son chemin complet, par exemple : 
+> C:\Program Files\Java\jre8\bin\keytool
+
+Puis on modifiera les préférences d'Eclipse pour que le compilateur l'accepte.
+
+
+Télécharger le certificat depuis votre navigateur comme ceci :
+
+- Ouvrir votre navigateur et aller sur la page <https://forge-cogit.ign.fr/nexus/#welcome>
+
+- Dans la barre de navigation, cliquer sur le cadenas
+
+- Cliquer sur “More informations”
+
+- Cliquer sur “Display certificate”
+
+- Cliquer sur “détails”
+
+- Cliquer sur “Export”
+
+- Sauvegarder votre certificat sur votre disque dur. Par exemple: E:\certificat\forge-cogit.crt 
+
+<img src="https://github.com/IGNF/geoxygene/blob/gh-pages/_images/CertificatJava.png" width=300 />
+
+
+La ligne de commande suivante va importer le certificat d’autorité dans un fichier trust.jks
+
+> keytool -v -alias forgecogit -import -file E:\certificat\forge-cogit.crt -keystore trust.jks
+
+- Saisir un mot de passe, par exemple “leschiensaboient”
+
+- Accepter le certificat
+
+
+## Préférences
+
+### Utilisation du fichier trust.jks
+
+Dans Window > Preferences > Java > Installed JRE
+
+<img src="https://github.com/IGNF/geoxygene/blob/gh-pages/_images/JavaConfiguration.png" width=500 />
+
+Sélectionner le JDK utilisé par défaut et cliquer sur Edit. Ajouter la ligne suivante dans Default VM arguments en spécifiant bien le répertoire où vous avez créé le fichier trust.jks et en remplaçant leschiensaboient par votre mot de passe.
+
+> -Djavax.net.ssl.trustStore=E:\certificat\trust.jks -Djavax.net.ssl.keyStorePassword=leschiensaboient
+
+<img src="https://github.com/IGNF/geoxygene/blob/gh-pages/_images/CertificatVariableEnvironnement.png" width=700 />
+
+### Proxy
+
+Si on est derrière un proxy, comme à l'IGN, modifier les paramètres dans Preferences > General > Network Connections :
+
+<img src="https://github.com/IGNF/geoxygene/blob/gh-pages/_images/proxy3.png" width=500 />
+
+-   Active Provider à la valeur "manual"
+-   puis on édite les valeurs de "Proxy Entries" pour http et https, avec par exemple pour l'IGN :
+    -   host : proxy.ign.fr
+    -   port : 3128
+    -   ne pas remplir les champs d'authentification
+
+<img src="https://github.com/IGNF/geoxygene/blob/gh-pages/_images/proxy1.png" width=500 />
+
+
+### Encodage de texte, éditeur et style
+
+Dans Preferences > General > Workspace : 
+-   Text File encoding -> UTF8
+-   New text file line delimiter -> Unix
+
+<img src="https://github.com/IGNF/geoxygene/blob/gh-pages/_images/encodage.png" width=300 />
+
+Puis dans Preferences > General > Editors > Text Editors, on pourra cocher :
+-   Insert spaces for tabs
+-   Show line numbers
+
+On pourra importer les préférences de style de code du COGIT, disponibles ici
+<https://github.com/IGNF/geoxygene/blob/master/src/main/resources/java_cogit_formatting_conventions_v1.xml>
+
+Cela se fait à Preferences > Java > Code Style > Formatter : Import
+
+<img src="https://github.com/IGNF/geoxygene/blob/gh-pages/_images/ConfigEclipseConventionCodage_1.png" width=300 />
+
+Puis on le choisit  comme Active Profile :
+
+<img src="https://github.com/IGNF/geoxygene/blob/gh-pages/_images/ConfigEclipseConventionCodage_2.png" width=300 />
+
+## Plugins
+
+Pour pouvoir importer directement un projet Git Eclipse, on aura besoin de "SCM connectors". 
+Pour les installer simplement :
+-   dans File > Import, aller dans Maven, puis "Check Out Maven Project From SCM"
+
+<img src="https://github.com/IGNF/geoxygene/blob/gh-pages/_images/fileImport.png" width=300 />
+
+-   cliquez sur le lien "Find more SCM connectors in the m2e Marketplace"
+
+<img src="https://github.com/IGNF/geoxygene/blob/gh-pages/_images/m2eMarketplace.png" width=300 />
+
+-   dans "m2e Team Provider", on sélectionnera m2e-egit
+
+<img src="https://github.com/IGNF/geoxygene/blob/gh-pages/_images/m2e-egit.png" width=300 />
+
+
+-   suivre la fin des instructions d'installation (accepter les licences et avertissements de sécurité et redémarrer)
+
+
+
+## Paramètres pour Maven si on est derrière un Proxy
+
+Si vous êtes derrière un proxy, la dernière étape consiste à configurer Maven pour utiliser le proxy. Pour cela, il faut ajouter un fichier settings.xml à la racine de Maven (même niveau que le repository maven). Ce répertoire est situé à l’endroit suivant :
+ - Windows: 	C:\Users\Augusta\.m2\
+ - Linux: 	~/.m2/
+
+Voici un exemple de fichier settings.xml avec les paramètres pour le se serveur proxy de IGN :
+`
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
+                              http://maven.apache.org/xsd/settings-1.0.0.xsd">
+    
+    <interactiveMode>true</interactiveMode>
+    <usePluginRegistry>false</usePluginRegistry>
+    <offline>false</offline>
+    
+    <proxies>
+        <proxy>
+            <active>true</active>
+            <port>3128</port>
+            <host>proxy.ign.fr</host>
+            <nonProxyHosts>localhost</nonProxyHosts>
+        </proxy>
+    </proxies>
+    
+    <profiles>
+        <profile>
+            <id>cogit</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+        </profile>
+    </profiles>
+    
+</settings>
+`
+
+## Import de GeOxygene
+
+GeOxygene est organisé comme un projet Maven.
+Pour l'importer, on fera File > Import, puis :
+-   dans Maven sélectionnez "Check out Maven Projects From SCM", puis "Next"
+-   dans "SCM URL", choisir git, puis mettre l'url de Geoxygene : <https://github.com/IGNF/geoxygene.git>
+-   cliquez sur "Finish"
+-   attendre :)
+
+Si au cours de l'installation, une fenêtre demande "Discover and map Eclipse plugins to Maven plugin goal executions", acceptez (faire "Finish"). Eclipse proposera alors d'installer un nouveau plugin, accetez et suivez la fin de la procédure comme précédemment (accepter les licences et avertissements de sécurité et redémarrer).
