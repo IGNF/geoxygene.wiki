@@ -18,7 +18,7 @@ Ensuite, aller dans Help > Install New Software :
  
  - Sélectionner Core SVN Kit Library, Subclipse, et SubClipse - Maven Integration
 
-<img src="https://github.com/IGNF/geoxygene/blob/gh-pages/_images/suclipse_install.png" width=500 />
+<img src="https://github.com/IGNF/geoxygene/blob/gh-pages/_images/subclipse_install.png"  width=500 />
 
  - Puis continuer avec l'installation comme d'habitude
 
