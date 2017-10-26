@@ -6,7 +6,7 @@ Testé avec Eclipse Oxygene
 JDK >= 8 (pas testé avec le JDK 9)
 <http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html>
 
-## Créer un keystore pour le certificat du dépôt nexus forge-cogit
+## Créer un keystore
 Le système de build de GeOxygene est Maven, qui télécharge des dépendances sur des dépôts distants.
 
 Or certaines des dépendances de GeOxygene se trouvent sur une forge maven hébergée à l'IGN (<https://forge-cogit.ign.fr/nexus/#welcome>) qui est auto-certifiée. Pour contourner les restrictions de sécurité imposées par Maven sur les liens https, on va importer ce certificat dans un "keystore", qu'on utilisera ensuite dans Eclipse.
