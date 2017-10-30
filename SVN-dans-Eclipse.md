@@ -6,10 +6,10 @@ Pour l'installer :
  - dans la zone de recherche, saisir subclipse
  - dans la liste des plugins, clicker sur install du plugin Subclipse (version 4.2.3 présentement)
 
-<img src="https://github.com/IGNF/geoxygene/blob/gh-pages/_images/suclipse_marketplace.png" width=500 />
+<img src="images/suclipse_marketplace.png" width=500 />
 
  - Tout sélectionner 
-<img src="https://github.com/IGNF/geoxygene/blob/gh-pages/_images/subclipse_features.png" width=500 />
+<img src="images/subclipse_features.png" width=500 />
 
 Puis suivre la procédure habituelle, accepter les licences, les messages de sécurité (Install Anyway !) et les redémarrages demandés.
 
@@ -18,7 +18,7 @@ Ensuite, aller dans Help > Install New Software :
  
  - Sélectionner Core SVN Kit Library, Subclipse, et SubClipse - Maven Integration
 
-<img src="https://github.com/IGNF/geoxygene/blob/gh-pages/_images/subclipse_install.png"  width=500 />
+<img src="images/subclipse_install.png"  width=500 />
 
  - Puis continuer avec l'installation comme d'habitude
 
@@ -26,5 +26,5 @@ On pourra vérifier qu'il est désormais possible d'importer un projet SVN direc
  - File > Import > Maven > Check Out Maven Projects from SCM
  - dans SCM URL, on peut désormais choisir aussi svn
 
-<img src="https://github.com/IGNF/geoxygene/blob/gh-pages/_images/svn_scm_checkout.png" width=500 />
+<img src="images/svn_scm_checkout.png" width=500 />
 
