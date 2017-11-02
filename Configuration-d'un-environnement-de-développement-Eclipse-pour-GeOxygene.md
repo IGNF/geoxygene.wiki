@@ -3,7 +3,7 @@
 Testé avec Eclipse Oxygene
 <https://www.eclipse.org/downloads/eclipse-packages/>
 
-JDK >= 8 (pas testé avec le JDK 9)
+JDK >= 8 (**Attention, pas testé avec JDK 9**)
 <http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html>
 
 ## Créer un keystore
