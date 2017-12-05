@@ -128,7 +128,7 @@ Si vous êtes derrière un proxy, la dernière étape consiste à configurer Mav
  - Linux: 	~/.m2/
 
 Voici un exemple de fichier settings.xml avec les paramètres pour le se serveur proxy de IGN :
-`
+```
 <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
           xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0
@@ -157,7 +157,7 @@ Voici un exemple de fichier settings.xml avec les paramètres pour le se serveur
     </profiles>
     
 </settings>
-`
+```
 
 ## Import de GeOxygene
 
