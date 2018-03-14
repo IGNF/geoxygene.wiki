@@ -46,6 +46,14 @@ keytool -v -alias forgecogit -import -file E:\certificat\forge-cogit.crt -keysto
 
 - Accepter le certificat
 
+Il peut se produire une erreur keytool avec certains JDK : 
+```sh
+erreur keytool : java.util.IllegalFormatConversionException: d != java.lang.String
+```
+On peut la contourner en ajoutant l'option "-J-Duser.language=en", ce qui donne au final : 
+```sh
+keytool -J-Duser.language=en -v -alias forgecogit -import -file E:\certificat\forge-cogit.crt -keystore trust.jks
+```
 
 ## Préférences
 
