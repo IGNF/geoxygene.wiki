@@ -6,6 +6,8 @@ Testé avec Eclipse Oxygene
 JDK >= 8 (**Attention, pas testé avec JDK 9**)
 <http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html>
 
+<hr/>
+
 ## Créer un keystore
 Le système de build de GeOxygene est Maven, qui télécharge des dépendances sur des dépôts distants.
 
