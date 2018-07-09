@@ -174,6 +174,8 @@ Voici un exemple de fichier settings.xml avec les paramètres pour le se serveur
 </settings>
 ```
 
+<hr />
+
 ## Import de GeOxygene
 
 GeOxygene est organisé comme un projet Maven.
