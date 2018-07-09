@@ -91,10 +91,12 @@ Dans Window > Preferences > Java > Installed JRE
 
 Sélectionner le JDK utilisé par défaut et cliquer sur Edit. Ajouter la ligne suivante dans Default VM arguments en spécifiant bien le répertoire où vous avez créé le fichier trust.jks et en remplaçant leschiensaboient par votre mot de passe.
 
-```sh
- -Djavax.net.ssl.trustStore=E:\certificat\trust.jks -Djavax.net.ssl.keyStorePassword=leschiensaboient
-```
 <img src="images/CertificatVariableEnvironnement.png" width=700 />
+
+```sh
+ -Djavax.net.ssl.trustStore=E:\certificat\trust.jks \
+           -Djavax.net.ssl.keyStorePassword=leschiensaboient
+```
 
 <hr/>
 
