@@ -8,7 +8,8 @@ JDK >= 8 (**Attention, pas testé avec JDK 9**)
 
 <hr/>
 
-## Créer un keystore
+## keystore pour les serveurs en HTTPS
+
 Le système de build de GeOxygene est Maven, qui télécharge des dépendances sur des dépôts distants.
 
 Or certaines des dépendances de GeOxygene se trouvent sur une forge maven hébergée à l'IGN (<https://forge-cogit.ign.fr/nexus/#welcome>) qui est auto-certifiée. Pour contourner les restrictions de sécurité imposées par Maven sur les liens https, on va importer ce certificat dans un "keystore", qu'on utilisera ensuite dans Eclipse.
@@ -16,8 +17,7 @@ Or certaines des dépendances de GeOxygene se trouvent sur une forge maven hébe
 On va créer ce keystore et  y importer le certificat en utilisant l'outil keytool livré avec le JDK. Sous Linux, il est normalement dans le PATH, mais sous Windows, s'il ne l'est pas on devra appeler la commande avec son chemin complet, par exemple : 
 > C:\Program Files\Java\jre8\bin\keytool
 
-On modifiera les préférences d'Eclipse dans la partie suivante.
-
+### Création du keystore
 
 Télécharger le certificat depuis votre navigateur comme ceci :
 
@@ -58,9 +58,7 @@ keytool -J-Duser.language=en -v -alias forgecogit -import -file E:\certificat\fo
 ```
 En cas d'erreurs d'authentification avec d'autres certificats, on pourra les ajouter dans le même fichier `trust.jks` en répétant la même opération (i.e sauvegarde du certificat depuis le navigateur et ajout avec `keytool`). Cela se produit parfois sur certaines installations du JDK avec le dépôt [Maven central](https://repo.maven.apache.org/maven2/).
 
-## Préférences
-
-### Utilisation du fichier trust.jks
+### Utilisation du fichier trust.jks dans Eclipse
 
 Dans Window > Preferences > Java > Installed JRE
 
@@ -72,6 +70,10 @@ Sélectionner le JDK utilisé par défaut et cliquer sur Edit. Ajouter la ligne 
  -Djavax.net.ssl.trustStore=E:\certificat\trust.jks -Djavax.net.ssl.keyStorePassword=leschiensaboient
 ```
 <img src="images/CertificatVariableEnvironnement.png" width=700 />
+
+<hr/>
+
+## Préférences
 
 ### Proxy
 
