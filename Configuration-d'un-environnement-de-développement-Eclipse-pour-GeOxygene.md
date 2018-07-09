@@ -65,11 +65,13 @@ En cas d'authentification sur d'autres serveurs sécurisés, on peut importer le
 
 - répéter la même opération pour la sauvegarde du certificat depuis le navigateur. 
 
-- créer un
+- créer un keystore temporaire :
+keytool -v -alias tmpalias -import -file E:\certificat\autre_certificat.crt \
+           -keystore temps.jks
 
 - ensuite il faut les fusionner :
 ```sh
-keytool -
+keytool -importkeystore -srckeystore tmp.jks -destkeystore trust.jks -srcalias tmpalias -destalias forgecogit -srcstorepass **** -deststorepass ****
 ```
 
 
