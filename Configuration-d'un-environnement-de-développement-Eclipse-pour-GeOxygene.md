@@ -115,7 +115,9 @@ Puis on le choisit  comme Active Profile :
 
 <img src="images/ConfigEclipseConventionCodage_2.png" width=300 />
 
-## Plugins
+<hr />
+
+## Plugins Eclipse
 
 Pour pouvoir importer directement un projet Git Eclipse, on aura besoin de "SCM connectors". 
 Pour les installer simplement :
