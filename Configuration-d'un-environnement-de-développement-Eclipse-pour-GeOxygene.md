@@ -17,7 +17,7 @@ Or certaines des dépendances de GeOxygene se trouvent sur une forge maven hébe
 On va créer ce keystore et  y importer le certificat en utilisant l'outil keytool livré avec le JDK. Sous Linux, il est normalement dans le PATH, mais sous Windows, s'il ne l'est pas on devra appeler la commande avec son chemin complet, par exemple : 
 > C:\Program Files\Java\jre8\bin\keytool
 
-### Création du keystore
+### Création d'un premier keystore
 
 Télécharger le certificat depuis votre navigateur comme ceci :
 
@@ -61,11 +61,16 @@ keytool -J-Duser.language=en -v -alias forgecogit -import -file \
 
 ### Ajouter plusieurs certificats dans le même keytool
 
-En cas d'authentification sur d'autres serveurs sécurisés, on peut importer les autres certificats dans le même fichier `trust.jks` : 
+En cas d'authentification sur d'autres serveurs sécurisés, on peut importer les autres certificats dans le même fichier `trust.jks`. Pour cela : 
 
 - répéter la même opération pour la sauvegarde du certificat depuis le navigateur. 
 
-- ensuite il faut 
+- créer un
+
+- ensuite il faut les fusionner :
+```sh
+keytool -
+```
 
 
 Par exemple cela se produit parfois sur certaines installations du JDK avec le dépôt [Maven central](https://repo.maven.apache.org/maven2/).
