@@ -59,7 +59,7 @@ keytool -J-Duser.language=en -v -alias forgecogit -import -file \
           E:\certificat\forge-cogit.crt -keystore trust.jks
 ```
 
-### Ajouter plusieurs certificats dans le même keytool
+### Ajouter plusieurs certificats dans le même keystore
 
 En cas d'authentification sur d'autres serveurs sécurisés, on peut importer les autres certificats dans le même fichier `trust.jks`. Pour cela : 
 
