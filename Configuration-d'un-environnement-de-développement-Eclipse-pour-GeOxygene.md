@@ -58,7 +58,17 @@ On peut la contourner en ajoutant l'option "-J-Duser.language=en", ce qui donne 
 keytool -J-Duser.language=en -v -alias forgecogit -import -file \
           E:\certificat\forge-cogit.crt -keystore trust.jks
 ```
-En cas d'erreurs d'authentification avec d'autres certificats, on pourra les ajouter dans le même fichier `trust.jks` en répétant la même opération (i.e sauvegarde du certificat depuis le navigateur et ajout avec `keytool`). Cela se produit parfois sur certaines installations du JDK avec le dépôt [Maven central](https://repo.maven.apache.org/maven2/).
+
+### Ajouter plusieurs certificats dans le même keytool
+
+En cas d'authentification sur d'autres serveurs sécurisés, on peut importer les autres certificats dans le même fichier `trust.jks` : 
+
+- répéter la même opération pour la sauvegarde du certificat depuis le navigateur. 
+
+- ensuite il faut 
+
+
+Par exemple cela se produit parfois sur certaines installations du JDK avec le dépôt [Maven central](https://repo.maven.apache.org/maven2/).
 
 ### Utilisation du fichier trust.jks dans Eclipse
 
