@@ -70,7 +70,7 @@ En cas d'authentification sur d'autres serveurs sécurisés, on peut importer le
 - créer un keystore temporaire :
 ```sh
 keytool -v -alias tmpalias -import -file E:\certificat\autre_certificat.crt \
-           -keystore temps.jks
+           -keystore tmp.jks
 ```
 
 - ensuite il faut les fusionner :
