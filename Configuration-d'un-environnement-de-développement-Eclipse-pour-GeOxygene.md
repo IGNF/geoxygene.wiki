@@ -237,6 +237,6 @@ On peut contourner le problème en indiquant à Eclipse d'utiliser plutôt le ma
 - dans Window > Preferences > Maven > installation, on ajoute manuellement le maven du système, par exemple sous une Ubuntu 
 <img src="images/maven_external.png" width=600 />
 
-- puis faire attention que le maven utilisé dans les configurations de build soient bien "l'external"
+- puis faire attention que le maven utilisé dans les configurations de build soit bien "l'external"
 <img src="images/maven_runtime.png" width=600 />
 
