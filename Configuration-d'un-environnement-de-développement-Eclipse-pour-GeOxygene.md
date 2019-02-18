@@ -164,9 +164,9 @@ Pour les installer simplement :
 
         http://repo1.maven.org/maven2/.m2e/connectors/m2eclipse-egit/0.15.1/N/LATEST/
 
-<img src="images/maven_scm_repo_add.png" width=300 />
+<img src="images/maven_scm_repo_add.png" width=600/>
 
-<img src="images/maven_scm_repo_install.png" width=300 />
+<img src="images/maven_scm_repo_install.png" width=600/>
 
 -   suivre la fin des instructions d'installation (accepter les licences et avertissements de sécurité et redémarrer)
 
@@ -227,3 +227,16 @@ Pour l'importer, on fera File > Import, puis :
 -   attendre :)
 
 Si au cours de l'installation, une fenêtre demande "Discover and map Eclipse plugins to Maven plugin goal executions", acceptez (faire "Finish"). Eclipse proposera alors d'installer un nouveau plugin, acceptez et suivez la fin de la procédure comme précédemment (accepter les licences et avertissements de sécurité et redémarrer).
+
+## TroubleShooting
+
+### Utiliser un maven différent de celui qui est "embedded" dans Eclipse
+Le maven embarqué dans la version 2018.12 d'Eclipse (testée sous Ubuntu 18.04), ne parvient pas à télécharger les dépendances malgré le fichier trust.
+
+On peut contourner le problème en indiquant à Eclipse d'utiliser plutôt le maven de la distribution, en procédant comme suit :
+- dans Window > Preferences > Maven > installation, on ajoute manuellement le maven du système, par exemple sous une Ubuntu 
+<img src="images/maven_external.png" width=600 />
+
+- puis faire attention que le maven utilisé dans les configurations de build soient bien "l'external"
+<img src="images/maven_runtime.png" width=600 />
+
