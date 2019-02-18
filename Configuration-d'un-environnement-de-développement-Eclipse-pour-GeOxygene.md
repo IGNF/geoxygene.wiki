@@ -1,6 +1,6 @@
 ## Prérequis
 
-Testé avec Eclipse Oxygene
+Testé avec Eclipse >= Oxygene
 <https://www.eclipse.org/downloads/eclipse-packages/>
 
 JDK >= 8 (**Attention, pas testé avec JDK 9**)
@@ -158,6 +158,7 @@ Pour les installer simplement :
 
 <img src="images/m2e-egit.png" width=300 />
 
+- Il se peut que l'étape précédente ne fonctionne pas avec un Eclipse récent (par exemple la 2018-12). Si c'est le cas : 
 
 -   suivre la fin des instructions d'installation (accepter les licences et avertissements de sécurité et redémarrer)
 
