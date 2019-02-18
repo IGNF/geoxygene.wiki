@@ -158,7 +158,14 @@ Pour les installer simplement :
 
 <img src="images/m2e-egit.png" width=300 />
 
-- Il se peut que l'étape précédente ne fonctionne pas avec un Eclipse récent (par exemple la 2018-12). Si c'est le cas : 
+- Il se peut que l'étape précédente ne fonctionne pas avec un Eclipse récent (par exemple la 2018-12).
+
+Si c'est le cas on pourra installer le connecteur manuellement, en faisant : Help > Install New Software > Add 
+
+Puis on ajoute le dépot pour le connecteur, en lui donnant un nom (par exemple maven-scm-connector) :
+
+http://repo1.maven.org/maven2/.m2e/connectors/m2eclipse-egit/0.15.1/N/LATEST/
+
 
 -   suivre la fin des instructions d'installation (accepter les licences et avertissements de sécurité et redémarrer)
 
