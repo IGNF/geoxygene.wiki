@@ -59,30 +59,6 @@ keytool -J-Duser.language=en -v -alias forgecogit -import -file \
           E:\certificat\forge-cogit.crt -keystore trust.jks
 ```
 
-### Ajouter plusieurs certificats dans le même keystore
-
-_(optionnel)_
-
-En cas d'authentification sur d'autres serveurs sécurisés, on peut importer les autres certificats dans le même fichier `trust.jks`. Pour cela : 
-
-- répéter la même opération pour la sauvegarde du certificat depuis le navigateur. 
-
-- créer un keystore temporaire :
-```sh
-keytool -v -alias tmpalias -import -file E:\certificat\autre_certificat.crt \
-           -keystore tmp.jks
-```
-
-- ensuite il faut les fusionner :
-```sh
-keytool -importkeystore -srckeystore tmp.jks -destkeystore trust.jks \
-        -srcalias tmpalias -destalias forgecogit \
-        -srcstorepass **** -deststorepass ****
-```
-
-
-Par exemple cela se produit parfois sur certaines installations du JDK avec le dépôt [Maven central](https://repo.maven.apache.org/maven2/).
-
 ### Utilisation du fichier trust.jks dans Eclipse
 
 Dans Window > Preferences > Java > Installed JRE
